@@ -66,11 +66,18 @@ Note: some command line tools install to `~/bin/`
   * link to the command line with `ln -s "/Applications/Sublime Text.app/Contents/SharedSupport/bin/subl" ~/bin/subl`
   * [Pretty Json Plugin](https://packagecontrol.io/packages/Pretty%20JSON) for formatting and prettifying json
 * [VSCode](https://code.visualstudio.com/) or Cursor (a fork of visual studio but with native agentic coding)
-  * [GitLens](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens) for viewing git history
-  * [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) for linting and [format on save](https://stackoverflow.com/questions/39494277/how-do-you-format-code-on-save-in-vs-code)
-  * [Solarized light](https://marketplace.visualstudio.com/items?itemName=AnnaOwens.solarizedLightThemeVS) because 😎
-    * [Python Extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python) for advanced features like refactoring (make sure you have pylance)
-  
+  * Settings: copy [vs-code_settings.json](vs-code_settings.json) into `Preferences: Open User Settings (JSON)`
+  * Shortcuts: copy [vs_code-keybindings.json](vs_code-keybindings.json) into `Preferences: Open Keyboard Shortcuts (JSON)`
+  * Extensions: run this from the root of this repo. For VSCode, use `code` instead of `cursor`, and expect the `anysphere.*` ones to fail because they are Cursor only
+    ```
+    xargs -n 1 cursor --install-extension < vs-code_extensions/extensions.txt
+    for f in vs-code_extensions/*.vsix; do cursor --install-extension "$f"; done
+    ```
+  * My own extensions (the `.vsix` files), which some of the shortcuts depend on:
+    * `focus-last-tab`: jump to the last Claude (`cmd+i`), Codex (`shift+cmd+i`) or Cursor (`alt+cmd+i`) tab
+    * `working-tree-definition`: go to definition from a GitLens diff (`cmd+b`)
+    * `pull-main-in-background`: `Git: Fetch and Pull Main in Background` in the command palette
+
 * [beyondcompare](https://www.scootersoftware.com/) - for diffing files
   * Pay some money to use as difftool and mergetool (worth it imo)
   * Launch from command line: `ln -s /Applications/Beyond\ Compare.app/Contents/MacOS/bcomp ~/bin/bcomp`

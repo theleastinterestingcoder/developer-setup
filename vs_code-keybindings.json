@@ -142,10 +142,6 @@
         "when": "editorHasReferenceProvider"
     },
     {
-        "key": "ctrl+alt+cmd+b",
-        "command": "workbench.action.tasks.build"
-    },
-    {
         "key": "shift+cmd+b",
         "command": "-workbench.action.tasks.build"
     },
@@ -209,5 +205,90 @@
         "key": "cmd+r f12",
         "command": "-editor.action.revealDefinitionAside",
         "when": "editorHasDefinitionProvider && editorTextFocus && !isInEmbeddedEditor"
+    },
+    {
+        "key": "alt+cmd+s",
+        "command": "workbench.action.toggleUnifiedSidebarFromKeyboard",
+        "when": "!isAuxiliaryWindowFocusedContext"
+    },
+    {
+        "key": "] c",
+        "command": "workbench.action.compareEditor.nextChange",
+        "when": "textCompareEditorVisible"
+    },
+    {
+        "key": "alt+f5",
+        "command": "-workbench.action.compareEditor.nextChange",
+        "when": "textCompareEditorVisible"
+    },
+    {
+        "key": "[ c",
+        "command": "workbench.action.compareEditor.previousChange",
+        "when": "textCompareEditorVisible"
+    },
+    {
+        "key": "shift+alt+f5",
+        "command": "-workbench.action.compareEditor.previousChange",
+        "when": "textCompareEditorVisible"
+    },
+    {
+        "key": "shift+cmd+g",
+        "command": "workbench.view.extension.gitlensInspect",
+        "when": "viewContainer.workbench.view.extension.gitlensInspect.enabled"
+    },
+    {
+        "key": "shift+cmd+[",
+        "command": "search.action.collapseSearchResults",
+        "when": "hasSearchResult && viewHasSomeCollapsibleResult"
+    },
+    {
+        "key": "cmd+i",
+        "command": "-search.action.searchWithAI",
+        "when": "hasAIResultProviderKey && searchViewletFocus"
+    },
+    {
+        "key": "cmd+i",
+        "command": "-chatgpt.sidebarView.focus"
+    },
+    {
+        "key": "cmd+i",
+        "command": "focusLastTab.focusMostRecent",
+        "args": {
+            "target": "claude"
+        }
+    },
+    {
+        "key": "shift+cmd+i",
+        "command": "focusLastTab.focusMostRecent",
+        "args": {
+            "target": "codex"
+        }
+    },
+    {
+        "key": "alt+cmd+i",
+        "command": "workbench.action.openPreviousRecentlyUsedEditor",
+        "when": "composerFocused"
+    },
+    {
+        "key": "alt+cmd+i",
+        "command": "focusLastTab.focusMostRecent",
+        "args": {
+            "target": "cursor"
+        },
+        "when": "!composerFocused"
+    },
+    {
+        "key": "ctrl+alt+cmd+b",
+        "command": "gitlens.diffLineWithWorking"
+    },
+    {
+        "key": "cmd+b",
+        "command": "editor.action.revealDefinition",
+        "when": "editorHasDefinitionProvider"
+    },
+    {
+        "key": "shift+cmd+v",
+        "command": "livePreview.start.preview.atFile",
+        "when": "editorLangId == html"
     }
 ]
